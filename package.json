@@ -1,0 +1,59 @@
+{
+  "name": "intelligent-api-gateway",
+  "version": "1.0.0",
+  "description": "Intelligent API Gateway with Rate Limiting and AI-Based Request Prediction",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install",
+    "dev": "concurrently \"npm run dev:ai-service\" \"npm run dev:frontend\"",
+    "dev:ai-service": "cd ai-service && python app.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "npm run dev",
+    "test": "npm run test:ai-models",
+    "test:ai-models": "cd ai-service && python scripts/quick_test.py",
+    "test:ai-imports": "cd ai-service && python scripts/test_imports.py",
+    "test:ai-full": "cd ai-service && python scripts/test_models.py",
+    "clean": "rm -rf node_modules frontend/node_modules",
+    "setup": "powershell -ExecutionPolicy Bypass -File setup-dependencies.ps1",
+    "setup:deps": "npm run install:all && pip install -r ai-service/requirements.txt",
+    "docker:up": "docker-compose -f infra/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f infra/docker-compose.yml down",
+    "docker:logs": "docker-compose -f infra/docker-compose.yml logs -f",
+    "docker:build": "docker-compose -f infra/docker-compose.yml build --no-cache",
+    "start:no-docker": "powershell -File run-system-no-docker.bat",
+    "health-check:ai": "curl http://localhost:8000/health",
+    "health-check:frontend": "curl http://localhost:3000"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "keywords": [
+    "api-gateway",
+    "rate-limiting",
+    "ai",
+    "microservices",
+    "spring-boot",
+    "react",
+    "tensorflow",
+    "prophet",
+    "kafka",
+    "redis",
+    "lstm",
+    "machine-learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

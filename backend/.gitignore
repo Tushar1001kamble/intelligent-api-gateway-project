@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# Database files (if using SQLite for development)
+*.sqlite
+*.db
+
+# Test coverage
+coverage/
+
+# Build files
+dist/
+build/
